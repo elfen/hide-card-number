@@ -1,5 +1,17 @@
 # Hide Card Number
 
+[![CI](https://github.com/elfen/hide-card-number/actions/workflows/ci.yml/badge.svg)](https://github.com/elfen/hide-card-number/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/elfen/hide-card-number/actions/workflows/codeql.yml/badge.svg)](https://github.com/elfen/hide-card-number/actions/workflows/codeql.yml)
+[![Dernière version](https://img.shields.io/github/v/release/elfen/hide-card-number?label=version)](https://github.com/elfen/hide-card-number/releases/latest)
+[![Licence MIT](https://img.shields.io/github/license/elfen/hide-card-number?label=licence)](LICENSE)
+[![Manifest V3](https://img.shields.io/badge/manifest-v3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
+<br>
+[![Permissions : aucune](https://img.shields.io/badge/permissions-aucune-brightgreen)](scripts/check-privacy.js)
+[![Requêtes réseau : aucune](https://img.shields.io/badge/requ%C3%AAtes%20r%C3%A9seau-aucune-brightgreen)](scripts/check-privacy.js)
+[![Données collectées : aucune](https://img.shields.io/badge/donn%C3%A9es%20collect%C3%A9es-aucune-brightgreen)](SECURITY.md)
+[![Dépendances : 0](https://img.shields.io/badge/d%C3%A9pendances-0-brightgreen)](package.json)
+[![Langues : 27](https://img.shields.io/badge/langues-27-blue)](_locales)
+
 🇬🇧 [English](README.md) · 🇫🇷 Français
 
 Extension Chrome / Firefox qui masque à l'écran votre numéro de carte bancaire, le CVV et la date d'expiration pendant que vous les tapez. Utile dans le train, au café, en open space…
@@ -51,6 +63,29 @@ Les formulaires de paiement intégrés dans un cadre venant d'un autre site (Str
 
 Pour ajouter un libellé, complétez l'objet `TERMS` en haut de `mask.js` (une ligne par langue). Écrivez le terme normalement, avec ses accents. Un espace dans un terme accepte un espace, `_`, `.`, `-` ou rien du tout.
 
+## Qualité et sécurité
+
+Chaque badge en haut de cette page repose sur une vérification automatique, lancée à chaque commit :
+
+| Vérification | Ce qu'elle garantit |
+|---|---|
+| [Contrôle de confidentialité](scripts/check-privacy.js) | Aucune permission, aucun script d'arrière-plan, aucun accès réseau, aucun stockage, ni `eval` ni HTML injecté. Collecte de données déclarée à Firefox : *aucune*. La CI échoue si l'un de ces points change. |
+| [Tests de bout en bout](tests/) | L'extension tourne dans un vrai Chromium : masquage, valeur réelle transmise au site, aucun chiffre révélé pendant la saisie, affichage au survol, détection en 30 langues, faux positifs évités, et fonctionnement en tant qu'extension installée dans un formulaire de paiement intégré depuis un autre site. |
+| [web-ext lint de Mozilla](https://github.com/mozilla/web-ext) | Le validateur officiel d'extensions de Mozilla : 0 erreur, 0 avertissement. |
+| [ESLint](eslint.config.js) | Règles JavaScript recommandées, 0 problème. |
+| [CodeQL](https://github.com/elfen/hide-card-number/security/code-scanning) | L'analyse de sécurité de GitHub, à chaque push et chaque semaine. |
+| [Dependabot](.github/dependabot.yml) | Maintient à jour les outils de développement et les actions de CI. L'extension elle-même n'a aucune dépendance. |
+
+Une faille de sécurité ? Voir [SECURITY.md](SECURITY.md) pour la signaler en privé.
+
+Pour lancer toutes les vérifications en local :
+
+```sh
+npm ci
+npx playwright install chromium
+npm run check
+```
+
 ## Limites
 
 - Les champs très personnalisés (texte dessiné dans un canvas, un caractère par case…) peuvent ne pas être reconnus.
@@ -64,7 +99,12 @@ Pour ajouter un libellé, complétez l'objet `TERMS` en haut de `mask.js` (une l
 | `manifest.json` | Déclaration de l'extension (Manifest V3) |
 | `mask.js` | Détection des champs et masquage |
 | `_locales/` | Nom et description de l'extension en 27 langues |
-| `test.html` | Page de test |
+| `test.html` | Page de test manuelle |
+| `tests/` | Tests automatiques de bout en bout (Playwright) |
+| `scripts/check-privacy.js` | Contrôle automatique de confidentialité |
+| `.github/` | CI, CodeQL et Dependabot |
+| `SECURITY.md` | Politique de sécurité |
+| `CHANGELOG.md` | Historique des versions |
 
 ## Licence
 

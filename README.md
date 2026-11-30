@@ -1,5 +1,17 @@
 # Hide Card Number
 
+[![CI](https://github.com/elfen/hide-card-number/actions/workflows/ci.yml/badge.svg)](https://github.com/elfen/hide-card-number/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/elfen/hide-card-number/actions/workflows/codeql.yml/badge.svg)](https://github.com/elfen/hide-card-number/actions/workflows/codeql.yml)
+[![Latest release](https://img.shields.io/github/v/release/elfen/hide-card-number)](https://github.com/elfen/hide-card-number/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/elfen/hide-card-number)](LICENSE)
+[![Manifest V3](https://img.shields.io/badge/manifest-v3-4285F4?logo=googlechrome&logoColor=white)](manifest.json)
+<br>
+[![Permissions: none](https://img.shields.io/badge/permissions-none-brightgreen)](scripts/check-privacy.js)
+[![Network requests: none](https://img.shields.io/badge/network%20requests-none-brightgreen)](scripts/check-privacy.js)
+[![Data collected: none](https://img.shields.io/badge/data%20collected-none-brightgreen)](SECURITY.md)
+[![Runtime dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen)](package.json)
+[![Languages: 27](https://img.shields.io/badge/languages-27-blue)](_locales)
+
 🇬🇧 English · 🇫🇷 [Français](README.fr.md)
 
 **Pay online in public without showing your card to everyone around you.**
@@ -57,6 +69,29 @@ A field is treated as a card field when:
 3. or it contains a complete card number that passes the Luhn check.
 
 To support a new label, add it to the `TERMS` object at the top of [`mask.js`](mask.js).
+
+## Quality and security
+
+Every badge at the top of this page is backed by an automated check that runs on every commit:
+
+| Check | What it guarantees |
+|---|---|
+| [Privacy check](scripts/check-privacy.js) | No permissions, no background script, no network access, no storage, no `eval` or injected HTML. Data collection is declared as *none* to Firefox. The build fails if any of these changes. |
+| [End-to-end tests](tests/) | The extension runs in a real Chromium: masking, the real value sent to the site, no digit revealed while typing, hover-to-reveal, detection in 30 languages, false positives avoided, and installed-extension behaviour inside a cross-origin payment frame. |
+| [Mozilla web-ext lint](https://github.com/mozilla/web-ext) | Mozilla's official extension validator: 0 errors, 0 warnings. |
+| [ESLint](eslint.config.js) | Recommended JavaScript rules, 0 issues. |
+| [CodeQL](https://github.com/elfen/hide-card-number/security/code-scanning) | GitHub's static security analysis, on every push and every week. |
+| [Dependabot](.github/dependabot.yml) | Keeps the development tools and CI actions up to date. The extension itself has no dependencies. |
+
+Found a security issue? See [SECURITY.md](SECURITY.md) to report it privately.
+
+Run all the checks locally:
+
+```sh
+npm ci
+npx playwright install chromium
+npm run check
+```
 
 ## Limitations
 

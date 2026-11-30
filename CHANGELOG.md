@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-11-30
+
+- Declares to Firefox that the extension collects no data (`data_collection_permissions: none`).
+- Permanent Firefox add-on ID: `hide-card-number@elfen`.
+- Quality and security tooling: CI with ESLint, Mozilla web-ext lint, an automated privacy check and end-to-end tests in Chromium; CodeQL scanning; Dependabot; security policy.
+
 ## 1.0.0 — 2026-11-30
 
 First public release.
