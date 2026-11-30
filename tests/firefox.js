@@ -3,6 +3,7 @@
 // Usage : npm run test:firefox
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 
 const { version } = JSON.parse(readFileSync('manifest.json', 'utf8'));
 const ZIP = `dist/hide-card-number-${version}.zip`;
@@ -76,10 +77,10 @@ try {
   let got;
   for (let i = 0; i < 30; i++) {
     got = await read();
-    if (JSON.stringify(got) === JSON.stringify(expected)) break;
+    if (isDeepStrictEqual(got, expected)) break;
     await sleep(100);
   }
-  if (JSON.stringify(got) !== JSON.stringify(expected)) {
+  if (!isDeepStrictEqual(got, expected)) {
     failed = true;
     console.error('Firefox : ÉCHEC\n attendu :', expected, '\n obtenu  :', got);
   } else {
