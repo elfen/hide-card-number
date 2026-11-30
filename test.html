@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Test Hide Card Number</title>
+<style>
+  body { font-family: sans-serif; max-width: 420px; margin: 40px auto; }
+  label { display: block; margin-top: 14px; }
+  input { width: 100%; font-size: 18px; padding: 8px; box-sizing: border-box; }
+  .row { display: flex; gap: 10px; }
+</style>
+</head>
+<body>
+  <h1>Paiement (test)</h1>
+  <label>Numéro de carte <input id="num" autocomplete="cc-number" inputmode="numeric" placeholder="1234 1234 1234 1234"></label>
+  <div class="row">
+    <label>Expiration <input id="exp" autocomplete="cc-exp" placeholder="MM / AA"></label>
+    <label>CVV <input id="cvc" autocomplete="cc-csc" placeholder="123"></label>
+  </div>
+  <label>Champ sans indice <input id="plain"></label>
+  <h2>Champs sans autocomplete (détection par libellé)</h2>
+  <label>Kartennummer <input id="de-num"></label>
+  <label>Codice di sicurezza <input id="it-cvc"></label>
+  <label>Data ważności <input id="pl-exp"></label>
+  <label for="el-num">Αριθμός κάρτας</label> <input id="el-num">
+  <label>Номер на картата <input id="bg-num"></label>
+  <label>Kortelės numeris <input name="x1"></label>
+  <label>Código de segurança <input name="x2"></label>
+  <label>Vervaldatum <input name="x3"></label>
+  <label>Adresse (ne doit pas être masquée) <input id="addr"></label>
+  <label>Nom (ne doit pas être masqué) <input id="name" autocomplete="cc-name"></label>
+  <!-- Pour tester sans installer l'extension : -->
+  <script src="mask.js"></script>
+</body>
+</html>

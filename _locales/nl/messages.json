@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Kaartnummer verbergen"
+  },
+  "description": {
+    "message": "Verbergt tijdens het typen de middelste cijfers van je kaartnummer, de CVV en de vervaldatum op het scherm."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Kart numarasını gizle"
+  },
+  "description": {
+    "message": "Yazarken ekranda kart numarasının ortadaki rakamlarını, CVV kodunu ve son kullanma tarihini gizler."
+  }
+}

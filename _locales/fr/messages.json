@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Masquer le numéro de carte"
+  },
+  "description": {
+    "message": "Masque à l'écran les chiffres du milieu de votre numéro de carte, le CVV et la date d'expiration pendant la saisie."
+  }
+}

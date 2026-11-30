@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Hide Card Number"
+  },
+  "description": {
+    "message": "Hides the middle digits of your card number, the CVV and the expiry date on screen while you type."
+  }
+}

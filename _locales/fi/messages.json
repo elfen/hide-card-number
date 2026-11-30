@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Piilota kortin numero"
+  },
+  "description": {
+    "message": "Piilottaa näytöltä kortin numeron keskimmäiset numerot, CVV-koodin ja voimassaoloajan kirjoittaessasi."
+  }
+}

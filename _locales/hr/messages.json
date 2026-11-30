@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Sakrij broj kartice"
+  },
+  "description": {
+    "message": "Tijekom upisivanja skriva na zaslonu srednje znamenke broja kartice, CVV i datum isteka."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Ascunde numărul cardului"
+  },
+  "description": {
+    "message": "Ascunde pe ecran cifrele din mijloc ale numărului cardului, codul CVV și data expirării în timp ce tastați."
+  }
+}

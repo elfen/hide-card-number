@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Peida kaardinumber"
+  },
+  "description": {
+    "message": "Peidab trükkimise ajal ekraanil kaardinumbri keskmised numbrid, CVV-koodi ja aegumiskuupäeva."
+  }
+}

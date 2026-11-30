@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Slėpti kortelės numerį"
+  },
+  "description": {
+    "message": "Rašant ekrane paslepia vidurinius kortelės numerio skaitmenis, CVV kodą ir galiojimo datą."
+  }
+}

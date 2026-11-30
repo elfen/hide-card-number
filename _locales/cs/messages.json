@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Skrýt číslo karty"
+  },
+  "description": {
+    "message": "Při psaní skryje na obrazovce prostřední číslice čísla karty, kód CVV a datum platnosti."
+  }
+}

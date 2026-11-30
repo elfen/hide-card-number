@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Skrij številko kartice"
+  },
+  "description": {
+    "message": "Med tipkanjem na zaslonu skrije srednje števke številke kartice, kodo CVV in datum veljavnosti."
+  }
+}

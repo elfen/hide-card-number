@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Kártyaszám elrejtése"
+  },
+  "description": {
+    "message": "Gépelés közben elrejti a képernyőn a kártyaszám középső számjegyeit, a CVV-kódot és a lejárati dátumot."
+  }
+}

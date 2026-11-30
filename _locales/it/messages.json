@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Nascondi numero carta"
+  },
+  "description": {
+    "message": "Nasconde sullo schermo le cifre centrali del numero della carta, il CVV e la data di scadenza durante la digitazione."
+  }
+}

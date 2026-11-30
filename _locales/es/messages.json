@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Ocultar número de tarjeta"
+  },
+  "description": {
+    "message": "Oculta en pantalla los dígitos centrales del número de tarjeta, el CVV y la fecha de caducidad mientras escribes."
+  }
+}

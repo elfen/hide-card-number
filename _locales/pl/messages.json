@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Ukryj numer karty"
+  },
+  "description": {
+    "message": "Ukrywa na ekranie środkowe cyfry numeru karty, kod CVV i datę ważności podczas wpisywania."
+  }
+}

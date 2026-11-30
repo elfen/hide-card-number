@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Kartennummer verbergen"
+  },
+  "description": {
+    "message": "Verbirgt beim Tippen die mittleren Ziffern der Kartennummer, den CVV-Code und das Ablaufdatum auf dem Bildschirm."
+  }
+}

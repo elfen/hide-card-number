@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Slēpt kartes numuru"
+  },
+  "description": {
+    "message": "Rakstīšanas laikā ekrānā paslēpj kartes numura vidējos ciparus, CVV kodu un derīguma termiņu."
+  }
+}

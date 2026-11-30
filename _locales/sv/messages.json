@@ -1,0 +1,8 @@
+{
+  "name": {
+    "message": "Dölj kortnummer"
+  },
+  "description": {
+    "message": "Döljer de mittersta siffrorna i ditt kortnummer, CVV och utgångsdatumet på skärmen medan du skriver."
+  }
+}
