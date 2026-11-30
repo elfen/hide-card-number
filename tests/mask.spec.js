@@ -122,7 +122,9 @@ test('detects card fields from their labels in European languages', async ({ pag
   for (const [i, [text, kind]] of LABELS.entries()) {
     const input = page.locator(`#l${i}`);
     await input.fill('123456');
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => r())));
+    // Deux images : le défilement provoqué par fill() repositionne les
+    // surcouches à l'image suivante.
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
     const shown = await shownText(input);
     const got = shown === null ? null : shown === '1234••' ? 'number' : shown === '••••••' ? 'secret' : shown;
     if (got !== kind) failures.push(`${text}: ${got} (expected ${kind})`);

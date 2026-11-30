@@ -8,7 +8,7 @@ import { expectShown } from './helpers.js';
 // uniquement les fichiers publiés) dans un Chromium au profil vierge.
 test('works as an installed extension, inside a cross-origin payment frame', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'hide-card-number-'));
-  for (const f of ['manifest.json', 'mask.js', '_locales']) cpSync(f, join(dir, f), { recursive: true });
+  for (const f of ['manifest.json', 'mask.js', '_locales', 'icons']) cpSync(f, join(dir, f), { recursive: true });
 
   const context = await chromium.launchPersistentContext('', {
     channel: 'chromium',
