@@ -1,6 +1,6 @@
 {
   "name": "hide-card-number",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Browser extension that hides your card number, CVV and expiry date on screen while you pay online.",
   "author": "Matthieu (elfen) (https://github.com/elfen)",
@@ -10,10 +10,14 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "lint:extension": "web-ext lint --source-dir . --ignore-files \"tests/**\" \"scripts/**\" \"node_modules/**\" \"*.json\" \"!manifest.json\" \"*.config.js\" \"*.md\" test.html LICENSE",
+    "stage": "node scripts/stage.js",
+    "lint:extension": "npm run -s stage && web-ext lint --source-dir dist/extension",
     "check:privacy": "node scripts/check-privacy.js",
     "test": "playwright test",
-    "check": "npm run lint && npm run lint:extension && npm run check:privacy && npm test"
+    "test:firefox": "npm run -s build && node tests/firefox.js",
+    "check": "npm run lint && npm run lint:extension && npm run check:privacy && npm test",
+    "build": "npm run -s stage && web-ext build --source-dir dist/extension --artifacts-dir dist --filename \"hide-card-number-{version}.zip\" --overwrite-dest",
+    "build:assets": "node scripts/build-store-assets.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -71,20 +71,24 @@ Chaque badge en haut de cette page repose sur une vérification automatique, lan
 |---|---|
 | [Contrôle de confidentialité](scripts/check-privacy.js) | Aucune permission, aucun script d'arrière-plan, aucun accès réseau, aucun stockage, ni `eval` ni HTML injecté. Collecte de données déclarée à Firefox : *aucune*. La CI échoue si l'un de ces points change. |
 | [Tests de bout en bout](tests/) | L'extension tourne dans un vrai Chromium : masquage, valeur réelle transmise au site, aucun chiffre révélé pendant la saisie, affichage au survol, détection en 30 langues, faux positifs évités, et fonctionnement en tant qu'extension installée dans un formulaire de paiement intégré depuis un autre site. |
+| [Test Firefox](tests/firefox.js) | Le zip destiné aux stores est installé dans un vrai Firefox et vérifié dans un formulaire de paiement intégré depuis un autre site. |
 | [web-ext lint de Mozilla](https://github.com/mozilla/web-ext) | Le validateur officiel d'extensions de Mozilla : 0 erreur, 0 avertissement. |
 | [ESLint](eslint.config.js) | Règles JavaScript recommandées, 0 problème. |
 | [CodeQL](https://github.com/elfen/hide-card-number/security/code-scanning) | L'analyse de sécurité de GitHub, à chaque push et chaque semaine. |
 | [Dependabot](.github/dependabot.yml) | Maintient à jour les outils de développement et les actions de CI. L'extension elle-même n'a aucune dépendance. |
 
-Une faille de sécurité ? Voir [SECURITY.md](SECURITY.md) pour la signaler en privé.
+Politique de confidentialité : [PRIVACY.md](PRIVACY.md). Une faille de sécurité ? Voir [SECURITY.md](SECURITY.md) pour la signaler en privé.
 
 Pour lancer toutes les vérifications en local :
 
 ```sh
 npm ci
 npx playwright install chromium
-npm run check
+npm run check          # lint, contrôle de confidentialité, tests Chromium
+npm run test:firefox   # construit le zip des stores et le teste dans Firefox
 ```
+
+Autres commandes : `npm run build` crée le paquet des stores dans `dist/`, et `npm run build:assets` régénère les icônes et les visuels des stores. Les fiches des stores et le guide de publication sont dans [`store/`](store/).
 
 ## Limites
 
@@ -103,6 +107,9 @@ npm run check
 | `tests/` | Tests automatiques de bout en bout (Playwright) |
 | `scripts/check-privacy.js` | Contrôle automatique de confidentialité |
 | `.github/` | CI, CodeQL et Dependabot |
+| `icons/` | Icônes de l'extension (16, 32, 48, 128 px) |
+| `store/` | Fiches des stores, visuels et guide de publication |
+| `PRIVACY.md` | Politique de confidentialité |
 | `SECURITY.md` | Politique de sécurité |
 | `CHANGELOG.md` | Historique des versions |
 

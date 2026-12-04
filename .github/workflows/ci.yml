@@ -12,7 +12,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -33,3 +33,12 @@ jobs:
 
       - name: End-to-end tests (Chromium)
         run: npm test
+
+      - name: Installed extension test (Firefox)
+        run: npm run test:firefox
+
+      - name: Upload store package
+        uses: actions/upload-artifact@v4
+        with:
+          name: hide-card-number-store-package
+          path: dist/hide-card-number-*.zip

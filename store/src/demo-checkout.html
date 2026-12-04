@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Checkout</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Noto Sans", "DejaVu Sans", system-ui, sans-serif; background: #f4f5f9; color: #1f2333; }
+  header { background: #fff; border-bottom: 1px solid #e3e5ee; padding: 18px 40px; font-weight: 700; font-size: 20px; display: flex; gap: 10px; align-items: center; }
+  header .dot { width: 26px; height: 26px; border-radius: 7px; background: #0f766e; }
+  header .secure { margin-left: auto; font-weight: 500; font-size: 15px; color: #0f766e; }
+  main { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; padding: 30px 40px; }
+  .card { background: #fff; border: 1px solid #e3e5ee; border-radius: 14px; padding: 26px 28px; }
+  h2 { margin: 0 0 18px; font-size: 21px; }
+  label { display: block; font-size: 14px; font-weight: 600; color: #4b5068; margin: 14px 0 6px; }
+  input { width: 100%; font: inherit; font-size: 19px; padding: 12px 14px; border: 1.5px solid #cfd3e0; border-radius: 9px; background: #fff; color: #1f2333; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  button { margin-top: 24px; width: 100%; font: inherit; font-size: 18px; font-weight: 700; padding: 14px; border: 0; border-radius: 10px; background: #0f766e; color: #fff; }
+  .line { display: flex; justify-content: space-between; padding: 9px 0; font-size: 16px; }
+  .muted { color: #6b7088; font-size: 14px; }
+  .total { border-top: 1px solid #e3e5ee; margin-top: 10px; padding-top: 14px; font-weight: 700; font-size: 19px; }
+  .trip { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header><span class="dot"></span><span data-t="shop"></span><span class="secure" data-t="secure"></span></header>
+<main>
+  <section class="card">
+    <h2 data-t="pay"></h2>
+    <label for="name" data-t="name"></label>
+    <input id="name" autocomplete="cc-name">
+    <label for="num" data-t="number"></label>
+    <input id="num" autocomplete="cc-number" inputmode="numeric">
+    <div class="row">
+      <div><label for="exp" data-t="exp"></label><input id="exp" autocomplete="cc-exp"></div>
+      <div><label for="cvc" data-t="cvc"></label><input id="cvc" autocomplete="cc-csc"></div>
+    </div>
+    <button data-t="cta"></button>
+  </section>
+  <aside class="card">
+    <h2 data-t="summary"></h2>
+    <div class="trip" data-t="trip"></div>
+    <div class="muted" data-t="when"></div>
+    <div class="line"><span data-t="ticket"></span><span>59,00 €</span></div>
+    <div class="line"><span data-t="seat"></span><span>4,00 €</span></div>
+    <div class="line total"><span>Total</span><span>63,00 €</span></div>
+  </aside>
+</main>
+<script>
+  const T = {
+    en: { shop: 'Rail tickets', secure: '🔒 Secure payment', pay: 'Payment details', name: 'Name on card', number: 'Card number',
+          exp: 'Expiry date', cvc: 'Security code', cta: 'Pay €63.00', summary: 'Your trip', trip: 'Paris → Lyon',
+          when: 'Friday 4 December, 08:56 · 1 adult', ticket: 'Standard ticket', seat: 'Seat reservation' },
+    fr: { shop: 'Billets de train', secure: '🔒 Paiement sécurisé', pay: 'Paiement', name: 'Titulaire de la carte', number: 'Numéro de carte',
+          exp: "Date d'expiration", cvc: 'Cryptogramme', cta: 'Payer 63,00 €', summary: 'Votre voyage', trip: 'Paris → Lyon',
+          when: 'Vendredi 4 décembre, 08:56 · 1 adulte', ticket: 'Billet standard', seat: 'Réservation de place' },
+  };
+  const lang = new URLSearchParams(location.search).get('lang') || 'en';
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = T[lang][el.dataset.t];
+</script>
+</body>
+</html>

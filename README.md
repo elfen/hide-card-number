@@ -33,7 +33,7 @@ CVV           •••
 - 🖱️ **Reveal on hover**: hover over a group of 4 digits to see it, move the mouse away and it hides again. The same works for the CVV and the expiry date.
 - 🌍 **Works on checkout pages across Europe**: card fields are detected from standard browser attributes and from their labels in 30 European languages, from English, French and German to Polish, Greek, Finnish, Lithuanian and Turkish.
 - 💳 **Works with embedded payment forms**, including card fields served in a frame from another domain, like Stripe or Adyen.
-- 🔒 **Private by design**: the extension needs no special permissions, makes no network requests and does not collect, store or send your data. It only changes what is drawn on your screen.
+- 🔒 **Private by design**: the extension needs no special permissions, makes no network requests and does not collect, store or send your data. It only changes what is drawn on your screen. See the [privacy policy](PRIVACY.md).
 - 🪶 **Tiny and auditable**: the whole extension is one readable JavaScript file of about 300 lines, with no dependencies and no build step.
 - 🗣️ **Translated in 27 languages**.
 
@@ -78,20 +78,24 @@ Every badge at the top of this page is backed by an automated check that runs on
 |---|---|
 | [Privacy check](scripts/check-privacy.js) | No permissions, no background script, no network access, no storage, no `eval` or injected HTML. Data collection is declared as *none* to Firefox. The build fails if any of these changes. |
 | [End-to-end tests](tests/) | The extension runs in a real Chromium: masking, the real value sent to the site, no digit revealed while typing, hover-to-reveal, detection in 30 languages, false positives avoided, and installed-extension behaviour inside a cross-origin payment frame. |
+| [Firefox test](tests/firefox.js) | The packaged store zip is installed in a real Firefox and checked inside a cross-origin payment frame. |
 | [Mozilla web-ext lint](https://github.com/mozilla/web-ext) | Mozilla's official extension validator: 0 errors, 0 warnings. |
 | [ESLint](eslint.config.js) | Recommended JavaScript rules, 0 issues. |
 | [CodeQL](https://github.com/elfen/hide-card-number/security/code-scanning) | GitHub's static security analysis, on every push and every week. |
 | [Dependabot](.github/dependabot.yml) | Keeps the development tools and CI actions up to date. The extension itself has no dependencies. |
 
-Found a security issue? See [SECURITY.md](SECURITY.md) to report it privately.
+Privacy policy: [PRIVACY.md](PRIVACY.md). Found a security issue? See [SECURITY.md](SECURITY.md) to report it privately.
 
 Run all the checks locally:
 
 ```sh
 npm ci
 npx playwright install chromium
-npm run check
+npm run check          # lint, privacy check, Chromium tests
+npm run test:firefox   # builds the store zip and tests it in Firefox
 ```
+
+Other commands: `npm run build` creates the store package in `dist/`, and `npm run build:assets` regenerates the icons and store images. The store listings and publishing guide are in [`store/`](store/).
 
 ## Limitations
 
