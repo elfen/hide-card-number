@@ -38,7 +38,7 @@ jobs:
         run: npm run test:firefox
 
       - name: Upload store package
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hide-card-number-store-package
           path: dist/hide-card-number-*.zip
